@@ -6,7 +6,7 @@
 
 ---
 
-## 1. 백엔드가 쓰는 파일: `out/events\_YYYY-MM-DD.json`
+## 1. 백엔드가 쓰는 파일: `out/events_YYYY-MM-DD.json`
 
 장 시작 전에 그날 하루치가 만들어진다. 예시는 `out/` 폴더에 있다.
 
@@ -16,8 +16,8 @@
   "unit": "%",
   "news": [
     {
-      "event\_id": "E-2027-019",
-      "show\_at": "13:10",
+      "event_id": "E-2027-019",
+      "show_at": "13:10",
       "category": "비종속",
       "type": "기술 혁신",
       "targets": ["반도체", "IT"],
@@ -25,7 +25,7 @@
       "body": "인공지능 서비스 이용이 빠르게 늘면서 …"
     }
   ],
-  "ref\_price\_change": {
+  "ref_price_change": {
     "개인":   { "ITA": [["09:00", 0.0], ["13:10", 0.0], ["13:10", 8.1], ["15:30", 7.68]] },
     "기관":   { "ITA": [["09:00", 0.0], ["13:20", 0.0], ["13:20", 5.4], ["15:30", 5.14]] },
     "외국인": { "ITA": [["09:00", 0.0], ["13:40", 0.0], ["13:40", 4.32], ["15:30", 4.15]] }
@@ -35,10 +35,10 @@
 
 ### `news`: 사용자 화면에 띄울 뉴스
 
-* `show\_at` 시각이 되면 화면에 보여 준다.
+* `show_at` 시각이 되면 화면에 보여 준다.
 * `targets`는 영향을 받는 대상(`전체`, 섹터 이름, 기업 이름)이다.
 
-### `ref\_price\_change`: 봇의 기준 가격을 몇 % 바꿀지
+### `ref_price_change`: 봇의 기준 가격을 몇 % 바꿀지
 
 * 구조: `페르소나 → 기업 → [["시각", %], ...]`
 * 점과 점 사이는 **직선으로 이어서** 읽는다.
@@ -63,7 +63,7 @@
 ## 2. 계산 방식
 
 ```
-영향 = 이벤트 영향(%) × 페르소나 민감도 × 기업 event\_beta
+영향 = 이벤트 영향(%) × 페르소나 민감도 × 기업 event_beta
 ```
 
 * **반응 지연**: 페르소나마다 이벤트를 알아채는 데 걸리는 시간이 다르다 (개인 즉시, 기관 10분, 외국인 30분).
@@ -89,9 +89,9 @@
 |종속|기준금리 (인상 / 동결 / 인하)|금융과 IT·바이오가 반대로 움직임|
 |종속|실적 발표 (서프라이즈 / 부합 / 쇼크)|해당 기업 ±|
 
-영향 범위와 뉴스 문장 틀은 `config/event\_types.json`에 있다.
+영향 범위와 뉴스 문장 틀은 `config/event_types.json`에 있다.
 
-* **비종속**: 1안대로 연 1회 1년치 일정을 만든다. 지금은 규칙과 확률로 만들고(`generate\_schedule.py`), LLM으로 만드는 프롬프트도 준비해 두었다.
+* **비종속**: 1안대로 연 1회 1년치 일정을 만든다. 지금은 규칙과 확률로 만들고(`generate_schedule.py`), LLM으로 만드는 프롬프트도 준비해 두었다.
 * **종속**: 기준금리 회의(1년 8회)와 기업별 분기 실적 발표 날짜는 미리 정해 두고, 결과(인상·동결·인하, 서프라이즈·쇼크)는 지금은 확률로 뽑는다. 1안에서는 이 결과를 매일 LLM이 정하게 된다.
 
 ---
@@ -102,18 +102,18 @@
 ai/
 ├── config/
 │   ├── market.json          섹터, 기업, 페르소나 민감도·반응 지연 (임시)
-│   └── event\_types.json     이벤트 종류, 영향 범위, 뉴스 문장 틀
+│   └── event_types.json     이벤트 종류, 영향 범위, 뉴스 문장 틀
 ├── data/
-│   └── schedule\_2027.json   1년치 이벤트 일정 (80개: 비종속 24, 종속 56)
+│   └── schedule_2027.json   1년치 이벤트 일정 (80개: 비종속 24, 종속 56)
 ├── out/
-│   └── events\_YYYY-MM-DD.json   백엔드가 쓰는 하루치 결과 (예시 4일치)
+│   └── events_YYYY-MM-DD.json   백엔드가 쓰는 하루치 결과 (예시 4일치)
 ├── prompts/
-│   └── 연간\_비종속\_일정\_2027.txt   LLM에게 1년치 일정을 만들게 하는 프롬프트
+│   └── 연간_비종속_일정_2027.txt   LLM에게 1년치 일정을 만들게 하는 프롬프트
 └── src/
-    ├── generate\_schedule.py  1년치 일정 만들기 (규칙·확률)
-    ├── validate\_schedule.py  일정 검증 (규칙으로 만든 것, LLM이 만든 것 모두)
-    ├── build\_daily.py        하루치 결과 만들기
-    ├── render\_prompt.py      설정 파일로 LLM 프롬프트 만들기
+    ├── generate_schedule.py  1년치 일정 만들기 (규칙·확률)
+    ├── validate_schedule.py  일정 검증 (규칙으로 만든 것, LLM이 만든 것 모두)
+    ├── build_daily.py        하루치 결과 만들기
+    ├── render_prompt.py      설정 파일로 LLM 프롬프트 만들기
     └── common.py
 ```
 
@@ -124,25 +124,25 @@ ai/
 Python 3.10 이상, 추가 설치 없음. `ai/` 폴더에서 실행한다.
 
 ```bash
-# 1년치 일정 만들기 → data/schedule\_2027.json
-python src/generate\_schedule.py --year 2027 --seed 42
+# 1년치 일정 만들기 → data/schedule_2027.json
+python src/generate_schedule.py --year 2027 --seed 42
 
 # 일정 검증
-python src/validate\_schedule.py data/schedule\_2027.json --year 2027
+python src/validate_schedule.py data/schedule_2027.json --year 2027
 
-# 하루치 결과 만들기 → out/events\_2027-03-04.json
-python src/build\_daily.py --date 2027-03-04
+# 하루치 결과 만들기 → out/events_2027-03-04.json
+python src/build_daily.py --date 2027-03-04
 ```
 
 ### LLM으로 1년치 비종속 일정 만들기
 
 ```bash
-python src/render\_prompt.py --year 2027 --count 24
+python src/render_prompt.py --year 2027 --count 24
 ```
 
-1. `prompts/연간\_비종속\_일정\_2027.txt`의 내용을 LLM에 넣는다.
-2. 받은 JSON을 파일로 저장하고 `validate\_schedule.py`로 검증한다.
-3. 통과하면 `build\_daily.py --schedule <파일>`로 쓴다.
+1. `prompts/연간_비종속_일정_2027.txt`의 내용을 LLM에 넣는다.
+2. 받은 JSON을 파일로 저장하고 `validate_schedule.py`로 검증한다.
+3. 통과하면 `build_daily.py --schedule <파일>`로 쓴다.
 
 API로 자동 호출하는 부분은 사용할 LLM이 정해지면 붙인다.
 
