@@ -1,0 +1,25 @@
+{
+  "_설명": "프로토타입용 임시 설정. 섹터·기업·페르소나는 팀 논의 후 여기만 고치면 된다.",
+  "market_hours": { "open": "09:00", "close": "15:30" },
+  "sectors": ["반도체", "IT", "금융", "통신", "자동차", "바이오"],
+  "stocks": [
+    { "name": "반도체A", "sector": "반도체", "size": "대형", "event_beta": 1.0 },
+    { "name": "반도체B", "sector": "반도체", "size": "중소", "event_beta": 1.4 },
+    { "name": "ITA",     "sector": "IT",     "size": "대형", "event_beta": 1.0 },
+    { "name": "ITB",     "sector": "IT",     "size": "중소", "event_beta": 1.4 },
+    { "name": "금융A",   "sector": "금융",   "size": "대형", "event_beta": 1.0 },
+    { "name": "금융B",   "sector": "금융",   "size": "중소", "event_beta": 1.4 },
+    { "name": "통신A",   "sector": "통신",   "size": "대형", "event_beta": 1.0 },
+    { "name": "통신B",   "sector": "통신",   "size": "중소", "event_beta": 1.4 },
+    { "name": "자동차A", "sector": "자동차", "size": "대형", "event_beta": 1.0 },
+    { "name": "자동차B", "sector": "자동차", "size": "중소", "event_beta": 1.4 },
+    { "name": "바이오A", "sector": "바이오", "size": "대형", "event_beta": 1.0 },
+    { "name": "바이오B", "sector": "바이오", "size": "중소", "event_beta": 1.4 }
+  ],
+  "personas": {
+    "개인":   { "sensitivity": { "비종속": 1.5, "종속": 1.2 }, "delay_min": 0 },
+    "기관":   { "sensitivity": { "비종속": 1.0, "종속": 1.0 }, "delay_min": 10 },
+    "외국인": { "sensitivity": { "비종속": 0.8, "종속": 1.2 }, "delay_min": 30 },
+    "조정자": { "sensitivity": { "비종속": 0.0, "종속": 0.0 }, "delay_min": 0 }
+  }
+}
