@@ -16,6 +16,7 @@ def fmt_range(r):
 
 def render(year, count):
     market, types = load_market(), load_types()
+    sectors = ", ".join(f"{code}({label})" for code, label in market["sectors"].items())
     stocks = ", ".join(f"{s['name']}({s['sector']}, {s['size']})" for s in market["stocks"])
     lines = []
     for name, t in types.items():
@@ -30,19 +31,19 @@ def render(year, count):
         "event_id": f"E-{year}-001",
         "category": "비종속",
         "type": "산업 지원 정책",
-        "title": "반도체 산업 지원 대책 발표",
+        "title": "IT 산업 지원 대책 발표",
         "start": f"{year}-03-15 10:30",
         "duration_days": 5,
-        "impacts": {"반도체": 6.0},
-        "news": {"headline": "정부, 반도체 산업 지원 대책 발표… 세제 혜택·보조금 확대",
-                 "body": "정부가 반도체 산업 경쟁력 강화를 위해 세제 혜택과 보조금을 늘리는 지원 대책을 내놨다."},
+        "impacts": {"IT": 6.0},
+        "news": {"headline": "정부, IT 산업 지원 대책 발표… 세제 혜택·보조금 확대",
+                 "body": "정부가 IT 산업 경쟁력 강화를 위해 세제 혜택과 보조금을 늘리는 지원 대책을 내놨다."},
     }]
     return f"""너는 가상 주식시장의 1년치 사건 일정을 만드는 설계자다.
 
 [가상 시장]
 - 장 운영: 평일 {market['market_hours']['open']}~{market['market_hours']['close']}
-- 섹터: {', '.join(market['sectors'])}
-- 기업: {stocks}
+- 섹터(코드와 이름): {sectors}
+- 종목: {stocks}
 
 [만들 것]
 - {year}년 1월 1일부터 12월 31일 사이의 평일에 일어나는 '비종속' 사건 {count}개
@@ -50,16 +51,16 @@ def render(year, count):
 - 기준금리, 실적 발표 같은 종속 사건은 만들지 않는다 (매일 따로 정한다)
 
 [사용할 수 있는 사건 유형과 영향 범위]
-영향 값의 단위는 %이며, 해당 대상의 기준 가격을 얼마나 바꿀지를 뜻한다. 양수는 호재, 음수는 악재다.
+영향 값의 단위는 %이며, 해당 대상에 대한 봇들의 기준 가격(midPrice)을 얼마나 바꿀지를 뜻한다. 양수는 호재, 음수는 악재다.
 {chr(10).join(lines)}
 
 [규칙]
 - 위 유형 중에서만 고르고, 영향 값은 해당 범위 안에서 정한다
-- impacts의 키는 "전체", 섹터 이름, 기업 이름 중 하나다
+- impacts의 키는 "ALL"(시장 전체), 섹터 코드, 종목 이름 중 하나다
 - 매달 1~3개씩 1년 동안 고르게 분포시킨다
 - 호재와 악재의 수가 비슷하게 한다
 - 시각은 09:10~15:00 사이로 한다
-- 뉴스 문장에는 실제 존재하는 기업·인물·국가 이름을 쓰지 않는다
+- 뉴스 문장에는 섹터 코드 대신 섹터 이름을 쓰고, 실제 존재하는 기업·인물·국가 이름은 쓰지 않는다
 - event_id는 E-{year}-001부터 시간 순서대로 붙인다
 
 [출력 형식]

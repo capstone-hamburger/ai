@@ -1,0 +1,66 @@
+{
+  "_설명": "구간 입력 예시. 백엔드가 구간 시작 직전에 만들어 준다고 가정한 값이며, 숫자는 임의로 정했다.",
+  "segment": {
+    "date": "2027-07-23",
+    "start": "11:00"
+  },
+  "stocks": [
+    {
+      "name": "브이스톡",
+      "sector": "IT",
+      "current_price": 10540,
+      "prev_segment": {
+        "open": 10000,
+        "high": 10620,
+        "low": 9960,
+        "close": 10540,
+        "volume": 18450,
+        "volatility_pct": 1.4
+      }
+    }
+  ],
+  "prev_params": [
+    {
+      "bot_name": "AGGRESSIVE_BUYER",
+      "stock": "브이스톡",
+      "mid_price": 10010,
+      "price_step": 10,
+      "rate_per_minute": 4.0
+    },
+    {
+      "bot_name": "AGGRESSIVE_SELLER",
+      "stock": "브이스톡",
+      "mid_price": 9990,
+      "price_step": 10,
+      "rate_per_minute": 4.0
+    },
+    {
+      "bot_name": "CONSERVATIVE_BUYER",
+      "stock": "브이스톡",
+      "mid_price": 9980,
+      "price_step": 20,
+      "rate_per_minute": 1.5
+    },
+    {
+      "bot_name": "CONSERVATIVE_SELLER",
+      "stock": "브이스톡",
+      "mid_price": 10020,
+      "price_step": 20,
+      "rate_per_minute": 1.5
+    },
+    {
+      "bot_name": "MOMENTUM_BUYER",
+      "stock": "브이스톡",
+      "mid_price": 10000,
+      "price_step": 15,
+      "rate_per_minute": 2.5
+    },
+    {
+      "bot_name": "MOMENTUM_SELLER",
+      "stock": "브이스톡",
+      "mid_price": 10000,
+      "price_step": 15,
+      "rate_per_minute": 2.5
+    }
+  ]
+}

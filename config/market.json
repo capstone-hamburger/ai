@@ -1,25 +1,37 @@
 {
-  "_설명": "프로토타입용 임시 설정. 섹터·기업·페르소나는 팀 논의 후 여기만 고치면 된다.",
+  "_설명": "프로토타입용 설정. 섹터·종목·페르소나·봇 이름은 백엔드(Vstock)의 enum과 시드 데이터에 맞췄다. 값은 임시이며 여기만 고치면 코드는 그대로 쓴다.",
   "market_hours": { "open": "09:00", "close": "15:30" },
-  "sectors": ["반도체", "IT", "금융", "통신", "자동차", "바이오"],
+  "segments": [["09:00", "11:00"], ["11:00", "13:00"], ["13:00", "15:30"]],
+  "sectors": { "FINANCE": "금융", "IT": "IT", "MEDICAL": "의료" },
   "stocks": [
-    { "name": "반도체A", "sector": "반도체", "size": "대형", "event_beta": 1.0 },
-    { "name": "반도체B", "sector": "반도체", "size": "중소", "event_beta": 1.4 },
-    { "name": "ITA",     "sector": "IT",     "size": "대형", "event_beta": 1.0 },
-    { "name": "ITB",     "sector": "IT",     "size": "중소", "event_beta": 1.4 },
-    { "name": "금융A",   "sector": "금융",   "size": "대형", "event_beta": 1.0 },
-    { "name": "금융B",   "sector": "금융",   "size": "중소", "event_beta": 1.4 },
-    { "name": "통신A",   "sector": "통신",   "size": "대형", "event_beta": 1.0 },
-    { "name": "통신B",   "sector": "통신",   "size": "중소", "event_beta": 1.4 },
-    { "name": "자동차A", "sector": "자동차", "size": "대형", "event_beta": 1.0 },
-    { "name": "자동차B", "sector": "자동차", "size": "중소", "event_beta": 1.4 },
-    { "name": "바이오A", "sector": "바이오", "size": "대형", "event_beta": 1.0 },
-    { "name": "바이오B", "sector": "바이오", "size": "중소", "event_beta": 1.4 }
+    { "name": "브이스톡", "sector": "IT", "size": "대형", "event_beta": 1.0 }
   ],
+  "bot_sides": ["BUYER", "SELLER"],
   "personas": {
-    "개인":   { "sensitivity": { "비종속": 1.5, "종속": 1.2 }, "delay_min": 0 },
-    "기관":   { "sensitivity": { "비종속": 1.0, "종속": 1.0 }, "delay_min": 10 },
-    "외국인": { "sensitivity": { "비종속": 0.8, "종속": 1.2 }, "delay_min": 30 },
-    "조정자": { "sensitivity": { "비종속": 0.0, "종속": 0.0 }, "delay_min": 0 }
+    "AGGRESSIVE": {
+      "label": "공격형", "investor_type": "개인",
+      "traits": "거래가 잦고 보유 기간이 짧다. 뉴스와 단기 가격 변화에 크게 반응한다.",
+      "sensitivity": { "비종속": 1.5, "종속": 1.2 }, "delay_min": 0, "duration_factor": 0.5,
+      "default_params": { "step_pct": 0.1, "rate_per_minute": 4.0 }
+    },
+    "CONSERVATIVE": {
+      "label": "안정형", "investor_type": "기관",
+      "traits": "거래가 드물고, 가치보다 싸면 사서 오래 보유한다. 급한 가격 변화에는 신중하게 반응한다.",
+      "sensitivity": { "비종속": 0.8, "종속": 1.0 }, "delay_min": 20, "duration_factor": 1.5,
+      "default_params": { "step_pct": 0.2, "rate_per_minute": 1.5 }
+    },
+    "MOMENTUM": {
+      "label": "추세추종형", "investor_type": "개인",
+      "traits": "오르는 종목을 따라 사고, 내리기 시작하면 빨리 판다. 최근 가격 흐름을 중시한다.",
+      "sensitivity": { "비종속": 1.2, "종속": 1.0 }, "delay_min": 5, "duration_factor": 0.8,
+      "default_params": { "step_pct": 0.15, "rate_per_minute": 2.5 }
+    }
+  },
+  "param_rules": {
+    "mid_price_range_pct": 30,
+    "mid_price_change_pct": 5,
+    "price_step_max_pct": 1.0,
+    "rate_per_minute_max": 30,
+    "change_ratio": [0.5, 2.0]
   }
 }

@@ -1,0 +1,133 @@
+{
+  "segment": {
+    "date": "2027-07-23",
+    "start": "11:00",
+    "end": "13:00"
+  },
+  "source": "llm",
+  "bot_parameters": [
+    {
+      "bot_name": "AGGRESSIVE_BUYER",
+      "stock": "브이스톡",
+      "mid_price": 10511,
+      "price_step": 10,
+      "rate_per_minute": 5.0,
+      "valid_from": "2027-07-23T11:00:00",
+      "valid_to": "2027-07-23T13:00:00"
+    },
+    {
+      "bot_name": "AGGRESSIVE_SELLER",
+      "stock": "브이스톡",
+      "mid_price": 10093,
+      "price_step": 10,
+      "rate_per_minute": 4.5,
+      "valid_from": "2027-07-23T11:00:00",
+      "valid_to": "2027-07-23T13:00:00"
+    },
+    {
+      "bot_name": "CONSERVATIVE_BUYER",
+      "stock": "브이스톡",
+      "mid_price": 10138,
+      "price_step": 20,
+      "rate_per_minute": 1.5,
+      "valid_from": "2027-07-23T11:00:00",
+      "valid_to": "2027-07-23T13:00:00"
+    },
+    {
+      "bot_name": "CONSERVATIVE_SELLER",
+      "stock": "브이스톡",
+      "mid_price": 10235,
+      "price_step": 20,
+      "rate_per_minute": 1.5,
+      "valid_from": "2027-07-23T11:00:00",
+      "valid_to": "2027-07-23T13:00:00"
+    },
+    {
+      "bot_name": "MOMENTUM_BUYER",
+      "stock": "브이스톡",
+      "mid_price": 10390,
+      "price_step": 15,
+      "rate_per_minute": 3.5,
+      "valid_from": "2027-07-23T11:00:00",
+      "valid_to": "2027-07-23T13:00:00"
+    },
+    {
+      "bot_name": "MOMENTUM_SELLER",
+      "stock": "브이스톡",
+      "mid_price": 10000,
+      "price_step": 15,
+      "rate_per_minute": 2.5,
+      "valid_from": "2027-07-23T11:00:00",
+      "valid_to": "2027-07-23T13:00:00"
+    }
+  ],
+  "record": {
+    "shocks_at_start_pct": [
+      {
+        "persona": "AGGRESSIVE",
+        "stock": "브이스톡",
+        "pct": 6.01
+      },
+      {
+        "persona": "CONSERVATIVE",
+        "stock": "브이스톡",
+        "pct": 3.57
+      },
+      {
+        "persona": "MOMENTUM",
+        "stock": "브이스톡",
+        "pct": 4.91
+      }
+    ],
+    "corrections": [
+      "AGGRESSIVE_BUYER/브이스톡 midPrice: 11200 → 11143 (허용 범위로 보정)",
+      "MOMENTUM_BUYER/브이스톡 priceStep: 값이 없거나 잘못됨 → 지금 값 15 유지",
+      "MOMENTUM_SELLER/브이스톡: 응답에 없음 → 지금 값 유지"
+    ],
+    "llm_response": {
+      "_설명": "build_params.py 시험용으로 손으로 쓴 LLM 응답 예시. 일부러 범위를 넘는 값(AGGRESSIVE_BUYER midPrice), 잘못된 값(MOMENTUM_BUYER priceStep 0), 빠진 봇(MOMENTUM_SELLER)을 넣었다.",
+      "params": [
+        {
+          "bot": "AGGRESSIVE_BUYER",
+          "stock": "브이스톡",
+          "midPrice": 11200,
+          "priceStep": 10,
+          "ratePerMinute": 5.0,
+          "reason": "실적 서프라이즈로 단기 매수세가 강하다"
+        },
+        {
+          "bot": "AGGRESSIVE_SELLER",
+          "stock": "브이스톡",
+          "midPrice": 10700,
+          "priceStep": 10,
+          "ratePerMinute": 4.5,
+          "reason": "급등 뒤 일부 차익 실현"
+        },
+        {
+          "bot": "CONSERVATIVE_BUYER",
+          "stock": "브이스톡",
+          "midPrice": 10500,
+          "priceStep": 20,
+          "ratePerMinute": 1.5,
+          "reason": "실적 개선을 가치에 일부 반영"
+        },
+        {
+          "bot": "CONSERVATIVE_SELLER",
+          "stock": "브이스톡",
+          "midPrice": 10600,
+          "priceStep": 20,
+          "ratePerMinute": 1.5,
+          "reason": "단기 급등은 경계"
+        },
+        {
+          "bot": "MOMENTUM_BUYER",
+          "stock": "브이스톡",
+          "midPrice": 10900,
+          "priceStep": 0,
+          "ratePerMinute": 3.5,
+          "reason": "상승 추세를 따라 매수"
+        }
+      ]
+    }
+  }
+}

@@ -6,7 +6,7 @@ import argparse
 import datetime as dt
 import sys
 
-from common import load_json, load_market, load_types, valid_targets
+from common import CLOSE, OPEN, load_json, load_market, load_types, valid_targets
 
 REQUIRED = ["event_id", "category", "type", "title", "start", "duration_days", "impacts", "news"]
 
@@ -40,7 +40,7 @@ def validate(events, year=None):
             start = dt.datetime.strptime(e["start"], "%Y-%m-%d %H:%M")
             if start.weekday() >= 5:
                 errors.append(f"{tag}: 주말({e['start']})")
-            if not (dt.time(9, 0) <= start.time() < dt.time(15, 30)):
+            if not (OPEN <= start.hour * 60 + start.minute < CLOSE):
                 errors.append(f"{tag}: 장 시간 밖({e['start']})")
             if year and start.year != year:
                 errors.append(f"{tag}: {year}년이 아님({e['start']})")

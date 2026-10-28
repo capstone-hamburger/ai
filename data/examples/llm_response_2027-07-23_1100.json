@@ -1,0 +1,45 @@
+{
+  "_설명": "build_params.py 시험용으로 손으로 쓴 LLM 응답 예시. 일부러 범위를 넘는 값(AGGRESSIVE_BUYER midPrice), 잘못된 값(MOMENTUM_BUYER priceStep 0), 빠진 봇(MOMENTUM_SELLER)을 넣었다.",
+  "params": [
+    {
+      "bot": "AGGRESSIVE_BUYER",
+      "stock": "브이스톡",
+      "midPrice": 11200,
+      "priceStep": 10,
+      "ratePerMinute": 5.0,
+      "reason": "실적 서프라이즈로 단기 매수세가 강하다"
+    },
+    {
+      "bot": "AGGRESSIVE_SELLER",
+      "stock": "브이스톡",
+      "midPrice": 10700,
+      "priceStep": 10,
+      "ratePerMinute": 4.5,
+      "reason": "급등 뒤 일부 차익 실현"
+    },
+    {
+      "bot": "CONSERVATIVE_BUYER",
+      "stock": "브이스톡",
+      "midPrice": 10500,
+      "priceStep": 20,
+      "ratePerMinute": 1.5,
+      "reason": "실적 개선을 가치에 일부 반영"
+    },
+    {
+      "bot": "CONSERVATIVE_SELLER",
+      "stock": "브이스톡",
+      "midPrice": 10600,
+      "priceStep": 20,
+      "ratePerMinute": 1.5,
+      "reason": "단기 급등은 경계"
+    },
+    {
+      "bot": "MOMENTUM_BUYER",
+      "stock": "브이스톡",
+      "midPrice": 10900,
+      "priceStep": 0,
+      "ratePerMinute": 3.5,
+      "reason": "상승 추세를 따라 매수"
+    }
+  ]
+}
