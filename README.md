@@ -32,10 +32,12 @@
 구간 시작 직전
   백엔드: 구간 입력 JSON (현재가, 직전 구간 시세, 지금 적용 중인 bot_parameters)
     → render_param_prompt.py: LLM 프롬프트
-    → LLM 응답 (JSON)
+    → call_llm.py: Gemini API 호출 → LLM 응답 (JSON)
     → build_params.py: 검증·보정 → bot_parameters 행
   백엔드: 행 추가, 구간 시작 시각부터 적용
 ```
+
+세 단계는 `update_params.py`가 한 번에 실행한다. LLM은 무료 Gemini API를 쓰고, 모델·재시도 횟수는 `config/llm.json`에서 바꾼다 (기본 `gemini-3.5-flash-lite`). 호출이 실패하거나 응답이 JSON이 아니면 1회 다시 보내고, 그래도 안 되면 모든 봇이 지금 값을 유지한다(`source: fallback`). API 키·모델 이름 오류는 다시 보내지 않는다. 결과의 `record.llm`에 모델, 시도 횟수, 오류, 사용 토큰이 남는다.
 
 ```json
 {
@@ -156,6 +158,7 @@ LLM은 사건 충격이 이미 들어간 midPrice를 보고 답한다. 봇은 `m
 ai/
 ├── config/
 │   ├── market.json          장 시간·구간, 섹터, 종목, 페르소나(성향·사건 반응·기본 파라미터), 파라미터 보정 규칙
+│   ├── llm.json             LLM 설정 (Gemini 모델, 재시도, 시간 제한)
 │   └── event_types.json     이벤트 종류, 영향 범위, 뉴스 문장 틀
 ├── data/
 │   ├── schedule_2027.json   1년치 사건 일정 (36개: 비종속 24, 종속 12)
@@ -166,15 +169,20 @@ ai/
 ├── prompts/
 │   ├── 구간_봇파라미터_2027-07-23_1100.txt   구간 파라미터 프롬프트 예시
 │   └── 연간_비종속_일정_2027.txt              1년치 사건 일정 프롬프트
-└── src/
-    ├── common.py               설정·시간·대상 공통 함수
-    ├── generate_schedule.py    1년치 사건 일정 만들기 (규칙·확률)
-    ├── validate_schedule.py    일정 검증
-    ├── build_daily.py          하루치 사건 결과 만들기
-    ├── segment.py              구간 입력·이전 파라미터·적용 중인 충격
-    ├── render_param_prompt.py  구간 파라미터 LLM 프롬프트 만들기
-    ├── build_params.py         LLM 응답 검증·보정 → bot_parameters 행
-    └── render_prompt.py        1년치 사건 일정 LLM 프롬프트 만들기
+├── src/
+│   ├── common.py               설정·시간·대상 공통 함수
+│   ├── generate_schedule.py    1년치 사건 일정 만들기 (규칙·확률)
+│   ├── validate_schedule.py    일정 검증
+│   ├── build_daily.py          하루치 사건 결과 만들기
+│   ├── segment.py              구간 입력·이전 파라미터·적용 중인 충격
+│   ├── render_param_prompt.py  구간 파라미터 LLM 프롬프트 만들기
+│   ├── build_params.py         LLM 응답 검증·보정 → bot_parameters 행
+│   ├── call_llm.py             Gemini API 호출
+│   ├── update_params.py        구간 파라미터 갱신 한 번에 (프롬프트 → Gemini → 검증·보정)
+│   └── render_prompt.py        1년치 사건 일정 LLM 프롬프트 만들기
+└── tests/                    표준 unittest, 실제 API는 부르지 않음
+    ├── test_call_llm.py        Gemini 응답에서 문장 꺼내기
+    └── test_update_params.py   호출·재시도·fallback
 ```
 
 ---
@@ -182,6 +190,8 @@ ai/
 ## 6. 실행 방법
 
 Python 3.10 이상, 추가 설치 없음. `ai/` 폴더에서 실행한다.
+
+Gemini를 부르려면 [Google AI Studio](https://aistudio.google.com/apikey)에서 무료 API 키를 받아 환경 변수 `GEMINI_API_KEY`에 넣거나, `.env.example`을 `.env`로 복사해 키를 적는다. `.env`는 커밋하지 않는다. 무료 등급은 하루 요청 수가 정해져 있고(프로젝트마다 다름, AI Studio에서 확인), 보낸 내용이 Google 서비스 개선에 쓰일 수 있으므로 가상 시장 데이터만 보낸다.
 
 ```bash
 # 1년치 사건 일정 → data/schedule_2027.json, 검증
@@ -197,6 +207,12 @@ python src/render_param_prompt.py --input data/examples/segment_input_2027-07-23
 # LLM 응답 검증·보정 → out/params_2027-07-23_1100.json
 python src/build_params.py --input data/examples/segment_input_2027-07-23_1100.json --response data/examples/llm_response_2027-07-23_1100.json
 python src/build_params.py --input data/examples/segment_input_2027-07-23_1100.json --mock   # LLM 없이
+
+# 프롬프트 → Gemini → 검증·보정을 한 번에 (API 키 필요)
+python src/update_params.py --input data/examples/segment_input_2027-07-23_1100.json
+
+# 시험 (실제 API는 부르지 않음)
+python -m unittest discover tests
 ```
 
 LLM 응답 예시에는 일부러 범위를 넘는 값, 잘못된 값, 빠진 봇을 넣어 두었다. 결과의 `record.corrections`에서 보정 내역을 볼 수 있다.
@@ -205,7 +221,7 @@ LLM 응답 예시에는 일부러 범위를 넘는 값, 잘못된 값, 빠진 �
 
 ## 7. 아직 정해지지 않은 것
 
-* **LLM 호출:** 사용할 LLM과 자동 호출은 미정이다. 백엔드 `infra/llm`에서 프롬프트를 보내고 응답을 `build_params.py` 규칙으로 검증하는 방식을 생각하고 있다. 실패하면 1회 재시도하고, 그래도 실패하면 지금 값을 유지한다.
+* **LLM 호출 위치:** 무료 Gemini로 정했고 AI 쪽(`update_params.py`)에서 부를 수 있다. 백엔드 `infra/llm`이 이 파이썬 코드를 부를지(예: 작은 HTTP 서버), 자바로 직접 부를지는 백엔드와 정해야 한다.
 * **전달 방식:** 지금은 파일로 만든다. DB에 직접 넣을지, API로 주고받을지 정해야 한다.
 * **구간 입력:** 백엔드가 만들어 줄 현재가·직전 구간 시세의 형식을 맞춰야 한다 (`data/examples` 참고).
 * **여러 종목:** `bot_parameters`에 종목 열이 없어서, 종목이 늘어나면 `stock_id`가 필요하다. AI 쪽 출력에는 이미 `stock`이 있다.

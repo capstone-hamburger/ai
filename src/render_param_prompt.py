@@ -58,9 +58,11 @@ def render(data, date, start, end, market, schedule):
             param_lines.append(f"- {name} / {s['name']}: midPrice {mid:,}, priceStep {cur['priceStep']},"
                                f" ratePerMinute {cur['ratePerMinute']}")
             if not example:
-                example.append({"bot": name, "stock": s["name"], "midPrice": mid,
-                                "priceStep": cur["priceStep"], "ratePerMinute": cur["ratePerMinute"],
-                                "reason": "이 값을 정한 이유 한 문장"})
+                # 이유를 값보다 먼저 쓰게 한다. 값을 먼저 쓰면 이유를 나중에 끼워 맞춰 방향이 어긋났다.
+                example.append({"bot": name, "stock": s["name"],
+                                "reason": "지금 값에서 올릴지 내릴지와 그 이유 한 문장",
+                                "midPrice": mid, "priceStep": cur["priceStep"],
+                                "ratePerMinute": cur["ratePerMinute"]})
 
     n_rows = len(data["stocks"]) * len(bots(market))
     return f"""너는 가상 주식시장에서 거래하는 AI 투자자 봇들의 매매 파라미터를 정하는 설계자다.
@@ -70,6 +72,8 @@ def render(data, date, start, end, market, schedule):
 - 페르소나마다 매수 봇(BUYER)과 매도 봇(SELLER)이 하나씩 있다. 봇 이름은 "페르소나_BUYER" 형식이다.
 - 매수 확률(%) = 50 + (midPrice − 현재가) ÷ priceStep, 매도 확률(%) = 50 + (현재가 − midPrice) ÷ priceStep (0~100으로 제한)
 - 즉 midPrice는 사고팔 확률이 반반이 되는 가격이고, priceStep은 가격이 얼마나 벗어나야 확률이 1%p 바뀌는지다.
+- 매수 봇은 midPrice를 올리면 더 많이 사고, 내리면 덜 산다.
+- 매도 봇은 반대다. midPrice를 내리면 더 많이 팔고, 올리면 덜 판다. 차익 실현이나 매도를 늘리려면 매도 봇의 midPrice를 내린다.
 - 같은 페르소나에서 매수 봇의 midPrice가 매도 봇보다 높으면 가격을 올리는 힘이, 낮으면 내리는 힘이 생긴다.
 - ratePerMinute는 봇이 1분에 주문을 시도하는 평균 횟수다. 클수록 거래가 활발하다.
 
@@ -97,7 +101,7 @@ def render(data, date, start, end, market, schedule):
 - midPrice: 현재가의 ±{rules['mid_price_range_pct']}% 안, 지금 값의 ±{rules['mid_price_change_pct']}% 안, 원 단위 정수
 - priceStep: 1 이상, 현재가의 {rules['price_step_max_pct']}% 이하, 지금 값의 {lo_ratio}~{hi_ratio}배, 원 단위 정수
 - ratePerMinute: 0보다 크고 {rules['rate_per_minute_max']} 이하, 지금 값의 {lo_ratio}~{hi_ratio}배
-- reason에는 그렇게 정한 이유를 한 문장으로 쓴다
+- reason을 먼저 쓴다. midPrice를 지금 값에서 올릴지, 내릴지, 유지할지와 그 이유를 한 문장으로 쓰고, 값은 그 방향대로 정한다
 
 [출력 형식]
 아래 형식의 JSON만 출력한다. 설명 문장이나 코드 블록 표시는 쓰지 않는다.

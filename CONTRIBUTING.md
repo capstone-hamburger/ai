@@ -53,6 +53,7 @@ ai 레포(Python)의 코드 작성 규칙. 팀 공통 규칙(커밋 형식, 커�
 - **표준 라이브러리만 쓴다.** 외부 패키지가 꼭 필요하면 `requirements.txt`를 만들고 README 실행 방법에 적는다.
 - 주석과 docstring은 한국어로 쓴다. 코드만 봐도 알 수 있는 내용은 쓰지 않고, 왜 그렇게 하는지를 적는다.
 - 오류는 `ValueError`(잘못된 값)나 `SystemExit`(실행 인자 오류)로 알리고, 메시지는 한국어로 쓴다.
+- 외부 API 호출 실패는 `call_llm.LlmCallError`로 알린다. 다시 보내도 같은 오류(키·모델 이름 문제)는 `retryable=False`로 표시한다.
 - JSON은 UTF-8, `ensure_ascii=False`, `indent=2`로 저장한다 (`common.save_json`).
 - LLM 응답은 그대로 쓰지 않는다. 항상 형식 검사와 범위 보정을 거친다 (`build_params.py`).
 

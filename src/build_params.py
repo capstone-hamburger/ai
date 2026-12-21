@@ -117,7 +117,8 @@ def build(data, date, start, end, market, schedule, response_text=None):
         "source": source,
         "bot_parameters": rows,
         "record": {
-            "shocks_at_start_pct": [{"persona": p, "stock": st, "pct": v} for (p, st), v in sorted(shocks.items()) if v],
+            "shocks_at_start_pct": [{"persona": p, "stock": st, "pct": v}
+                                    for (p, st), v in sorted(shocks.items()) if v],
             "corrections": notes,
             "llm_response": raw,
         },

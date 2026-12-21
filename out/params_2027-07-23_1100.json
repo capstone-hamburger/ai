@@ -9,16 +9,16 @@
     {
       "bot_name": "AGGRESSIVE_BUYER",
       "stock": "브이스톡",
-      "mid_price": 10511,
+      "mid_price": 10018,
       "price_step": 10,
-      "rate_per_minute": 5.0,
+      "rate_per_minute": 4.5,
       "valid_from": "2027-07-23T11:00:00",
       "valid_to": "2027-07-23T13:00:00"
     },
     {
       "bot_name": "AGGRESSIVE_SELLER",
       "stock": "브이스톡",
-      "mid_price": 10093,
+      "mid_price": 9999,
       "price_step": 10,
       "rate_per_minute": 4.5,
       "valid_from": "2027-07-23T11:00:00",
@@ -27,7 +27,7 @@
     {
       "bot_name": "CONSERVATIVE_BUYER",
       "stock": "브이스톡",
-      "mid_price": 10138,
+      "mid_price": 9993,
       "price_step": 20,
       "rate_per_minute": 1.5,
       "valid_from": "2027-07-23T11:00:00",
@@ -36,7 +36,7 @@
     {
       "bot_name": "CONSERVATIVE_SELLER",
       "stock": "브이스톡",
-      "mid_price": 10235,
+      "mid_price": 10032,
       "price_step": 20,
       "rate_per_minute": 1.5,
       "valid_from": "2027-07-23T11:00:00",
@@ -45,18 +45,18 @@
     {
       "bot_name": "MOMENTUM_BUYER",
       "stock": "브이스톡",
-      "mid_price": 10390,
+      "mid_price": 10028,
       "price_step": 15,
-      "rate_per_minute": 3.5,
+      "rate_per_minute": 3.0,
       "valid_from": "2027-07-23T11:00:00",
       "valid_to": "2027-07-23T13:00:00"
     },
     {
       "bot_name": "MOMENTUM_SELLER",
       "stock": "브이스톡",
-      "mid_price": 10000,
+      "mid_price": 10018,
       "price_step": 15,
-      "rate_per_minute": 2.5,
+      "rate_per_minute": 3.0,
       "valid_from": "2027-07-23T11:00:00",
       "valid_to": "2027-07-23T13:00:00"
     }
@@ -79,55 +79,75 @@
         "pct": 4.91
       }
     ],
-    "corrections": [
-      "AGGRESSIVE_BUYER/브이스톡 midPrice: 11200 → 11143 (허용 범위로 보정)",
-      "MOMENTUM_BUYER/브이스톡 priceStep: 값이 없거나 잘못됨 → 지금 값 15 유지",
-      "MOMENTUM_SELLER/브이스톡: 응답에 없음 → 지금 값 유지"
-    ],
+    "corrections": [],
     "llm_response": {
-      "_설명": "build_params.py 시험용으로 손으로 쓴 LLM 응답 예시. 일부러 범위를 넘는 값(AGGRESSIVE_BUYER midPrice), 잘못된 값(MOMENTUM_BUYER priceStep 0), 빠진 봇(MOMENTUM_SELLER)을 넣었다.",
       "params": [
         {
           "bot": "AGGRESSIVE_BUYER",
           "stock": "브이스톡",
-          "midPrice": 11200,
+          "midPrice": 10620,
           "priceStep": 10,
-          "ratePerMinute": 5.0,
-          "reason": "실적 서프라이즈로 단기 매수세가 강하다"
+          "ratePerMinute": 4.5,
+          "reason": "호실적 발표에 따른 강한 매수세를 반영하여 매수 midPrice를 소폭 상향 조정했다."
         },
         {
           "bot": "AGGRESSIVE_SELLER",
           "stock": "브이스톡",
-          "midPrice": 10700,
+          "midPrice": 10600,
           "priceStep": 10,
           "ratePerMinute": 4.5,
-          "reason": "급등 뒤 일부 차익 실현"
+          "reason": "단기 급등에 따른 차익실현 물량을 유도하기 위해 매도 midPrice를 높였다."
         },
         {
           "bot": "CONSERVATIVE_BUYER",
           "stock": "브이스톡",
-          "midPrice": 10500,
+          "midPrice": 10350,
           "priceStep": 20,
           "ratePerMinute": 1.5,
-          "reason": "실적 개선을 가치에 일부 반영"
+          "reason": "실적 호조를 긍정적으로 평가하나 가격 부담을 고려하여 안정적인 수준에서 매수세를 유지한다."
         },
         {
           "bot": "CONSERVATIVE_SELLER",
           "stock": "브이스톡",
-          "midPrice": 10600,
+          "midPrice": 10390,
           "priceStep": 20,
           "ratePerMinute": 1.5,
-          "reason": "단기 급등은 경계"
+          "reason": "점진적인 가치 재평가를 기대하며 보수적인 매도 호가를 유지한다."
         },
         {
           "bot": "MOMENTUM_BUYER",
           "stock": "브이스톡",
-          "midPrice": 10900,
-          "priceStep": 0,
-          "ratePerMinute": 3.5,
-          "reason": "상승 추세를 따라 매수"
+          "midPrice": 10520,
+          "priceStep": 15,
+          "ratePerMinute": 3.0,
+          "reason": "상승 추세가 이어짐에 따라 추세 추종 매수세를 강화한다."
+        },
+        {
+          "bot": "MOMENTUM_SELLER",
+          "stock": "브이스톡",
+          "midPrice": 10510,
+          "priceStep": 15,
+          "ratePerMinute": 3.0,
+          "reason": "상승세 속에서 빠른 회전을 위해 매도 대응력을 높였다."
         }
       ]
+    },
+    "llm": {
+      "model": "gemini-3.5-flash-lite",
+      "attempts": 1,
+      "errors": [],
+      "usage": {
+        "promptTokenCount": 1165,
+        "candidatesTokenCount": 564,
+        "totalTokenCount": 1729,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1165
+          }
+        ],
+        "serviceTier": "standard"
+      }
     }
   }
 }
