@@ -1,5 +1,8 @@
 # AI 파트 (프로토타입)
 
+> 이 레포는 프롬프트와 검증 규칙을 시험한 프로토타입입니다.  
+> 실제 서비스에서는 이 내용을 [Vstock](https://github.com/capstone-hamburger/Vstock) 백엔드(Java)로 옮겨 사용합니다.
+
 백엔드(Vstock) 프로토타입 구조와 봇 로직 설계(2시간 구간, midPrice·priceStep·ratePerMinute)에 맞춘 AI 파트다. AI가 백엔드에 넘기는 것은 두 가지다.
 
 | 넘기는 것 | 파일 | 언제 | 백엔드에서 |
